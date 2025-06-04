@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Thumbnail Downloader</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="icon" href="./youtube-logo.svg" />
+    <script src="./script.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>
+        <img src="./youtube-logo.svg" alt="youtube logo" />
+        YouTube Thumbnail Downloader
+      </h1>
+
+      <input type="text" id="url" placeholder="Enter YouTube video URL" />
+      <span id="error" hidden>Enter a valid YouTube URL.</span>
+
+      <div class="thumbnail-container" hidden>
+        <img src="" alt="thumbnail" id="thumnail" />
+        <button id="donwload-thumbnail">Download Thumbnail</button>
+      </div>
+    </div>
+  </body>
+</html>
