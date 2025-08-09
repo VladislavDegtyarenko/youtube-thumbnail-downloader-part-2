@@ -1,9 +1,24 @@
-document.addEventListener("DOMContentLoaded", () => {
+import { history } from "./history.js";
+import { getBestThumbnailUrl, handleDownload } from "./utils/index.js";
+
+document.addEventListener("DOMContentLoaded", async () => {
+  await history.init();
+
   const urlInput = document.querySelector("#url");
   const thumbnailContainer = document.querySelector(".thumbnail-container");
   const thumbnailImage = thumbnailContainer.querySelector("img");
   const downloadThumbnailButton = thumbnailContainer.querySelector("button");
   const errorElement = document.querySelector("#error");
+  const clearInputBtn = document.querySelector("#clearInputBtn");
+
+  const url = new URL(window.location.href);
+
+  const query = url.searchParams.get("q");
+
+  if (query && getYoutubeVideoId(query)) {
+    urlInput.value = query;
+    await handleUrlInput();
+  }
 
   function getYoutubeVideoId(urlString) {
     try {
@@ -34,23 +49,44 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  function handleUrlInput() {
+  async function clearInput() {
+    urlInput.value = "";
+    await handleUrlInput();
+  }
+
+  function handleQueryParam(query) {
+    const u = new URL(window.location.href);
+    if (query) u.searchParams.set("q", query);
+    else u.searchParams.delete("q");
+    window.history.replaceState({}, "", u);
+  }
+
+  async function handleUrlInput() {
     const url = urlInput.value;
+
+    handleQueryParam(url);
 
     if (!url) {
       thumbnailImage.src = "";
       thumbnailContainer.hidden = true;
       errorElement.hidden = true;
+      clearInputBtn.classList.add("hidden");
+
       return;
     }
+
+    clearInputBtn.classList.remove("hidden");
 
     const videoId = getYoutubeVideoId(url);
     console.log("videoId: ", videoId);
 
     if (videoId) {
-      thumbnailImage.src = `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
+      thumbnailImage.src = await getBestThumbnailUrl(videoId);
       thumbnailContainer.hidden = false;
       errorElement.hidden = true;
+      if (!history.items.some((item) => item.videoId === videoId)) {
+        await history.add(videoId);
+      }
     } else {
       thumbnailImage.src = "";
       thumbnailContainer.hidden = true;
@@ -59,20 +95,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   urlInput.addEventListener("input", handleUrlInput);
+  clearInputBtn.addEventListener("click", clearInput);
 
-  function handleDownload() {
-    const thumbnailUrl = thumbnailImage.src;
-    if (!thumbnailUrl) return;
-
-    const a = document.createElement("a");
-    a.href = thumbnailUrl;
-    a.download = "thumbnail.jpg";
-    a.target = "_blank";
-    a.click();
-    a.remove();
-  }
-
-  downloadThumbnailButton.addEventListener("click", handleDownload);
+  downloadThumbnailButton.addEventListener("click", () => {
+    handleDownload(thumbnailImage.src);
+  });
 
   // `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
 });

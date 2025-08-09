@@ -1,27 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>YouTube Thumbnail Downloader</title>
-    <link rel="stylesheet" href="./style.css" />
-    <link rel="icon" href="./youtube-logo.svg" />
-    <script src="./script.js"></script>
-  </head>
-  <body>
-    <div class="container">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="title" content="YouTube Thumbnail Downloader">
+  <meta name="description"
+    content="Download high-quality thumbnails from any YouTube video in one click. Free and easy to use.">
+  <meta name="keywords"
+    content="YouTube thumbnail downloader, download YouTube thumbnail, get YouTube image, high-res YouTube thumbnail">
+  <meta name="author" content="Vladyslav Dihtiarenko">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://your-domain.com/">
+  <meta property="og:title" content="YouTube Thumbnail Downloader">
+  <meta property="og:description" content="Download high-quality thumbnails from any YouTube video. Clean and fast UI.">
+  <meta property="og:image" content="https://your-domain.com/assets/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://your-domain.com/">
+  <meta name="twitter:title" content="YouTube Thumbnail Downloader">
+  <meta name="twitter:description" content="Download YouTube thumbnails in HD or 4K. One-click, no API key.">
+  <meta name="twitter:image" content="https://your-domain.com/assets/og-preview.png">
+  <title>YouTube Thumbnail Downloader</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="icon" href="./youtube-logo.svg" />
+  <script src="./script.js" type="module"></script>
+</head>
+
+<body>
+  <div class="container">
+    <main>
       <h1>
         <img src="./youtube-logo.svg" alt="youtube logo" />
         YouTube Thumbnail Downloader
       </h1>
 
-      <input type="text" id="url" placeholder="Enter YouTube video URL" />
-      <span id="error" hidden>Enter a valid YouTube URL.</span>
+      <div class="input-container">
+        <input type="text" id="url" placeholder="Enter YouTube video URL" />
+        <button id="clearInputBtn" class="input-container__delete hidden">
+          <img src="./assets/delete.png" alt="Download thumbnail" target="_blank" />
+        </button>
+        <span id="error" hidden>Enter a valid YouTube URL.</span>
+      </div>
 
       <div class="thumbnail-container" hidden>
-        <img src="" alt="thumbnail" id="thumnail" />
-        <button id="donwload-thumbnail">Download Thumbnail</button>
+        <img src="" alt="thumbnail" id="thumnbnail" />
+        <button id="download-thumbnail">Download Thumbnail</button>
       </div>
+    </main>
+
+    <div class="history hidden">
+      <div class="history__header">
+        <h2>History</h2>
+        <button id="clear-history" disabled>Clear</button>
+      </div>
+
+      <ul class="history__list">
+        <!-- <li class="history__list_item" data-videoid="video id">
+          <img class="history__list_thumbnail" src="" alt="Thumbnail image of video id:">
+          <h3>
+            <a href="" target="_blank">video id</a>
+            <img src="./assets/new-tab-icon.png" alt="Open in new tab">
+          </h3>
+          <button class="history__list_btn" aria-label="Download thumbnail">
+            <img src="./assets/download.png" alt="">
+          </button>
+          <button class="history__list_btn" aria-label="Delete thumbnail">
+            <img src="./assets/delete.png" alt="">
+          </button>
+        </li> -->
+      </ul>
     </div>
-  </body>
+  </div>
+</body>
+
 </html>
